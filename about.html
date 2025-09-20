@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Cafe Bliss</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+<nav class="navbar">
+  <div class="logo">☕ Cafe Bliss</div>
+  
+  <ul class="nav-links">
+    <li><a href="index.html" >Home</a></li>
+    <li><a href="about.html"class="active">About</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="cart.html">&#128722</a></li>
+  </ul>
+
+  <!-- Hamburger Button -->
+  <div class="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero about-hero">
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <h1>About <span>Cafe Bliss</span></h1>
+            <p>Our journey from coffee beans to blissful moments.</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-page">
+        <h2>Our Story</h2>
+        <p>
+            Founded in 2010, Cafe Bliss began with a simple dream: to create a space where people can
+            enjoy the finest coffee while feeling at home. From humble beginnings, we have grown into
+            a community hub where friends meet, ideas spark, and flavors come alive.
+        </p>
+        <p>
+            Every cup we brew is crafted with passion, using handpicked beans sourced from the best
+            coffee-growing regions of the world. Our baristas are artists, blending tradition with
+            innovation to bring you coffee that warms the heart and excites the senses.
+        </p>
+        <p>
+            Beyond coffee, we are proud to offer freshly baked pastries, wholesome meals, and a cozy
+            ambiance that keeps our guests coming back for more.
+        </p>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values">
+        <h2>What We Stand For</h2>
+        <div class="value-boxes">
+            <div class="value">
+                <h3>☕ Quality Coffee</h3>
+                <p>We source only premium beans and roast them to perfection for the ultimate taste.</p>
+            </div>
+            <div class="value">
+                <h3>🤝 Community</h3>
+                <p>We believe in bringing people together, one cup at a time.</p>
+            </div>
+            <div class="value">
+                <h3>🌱 Sustainability</h3>
+                <p>From eco-friendly packaging to fair trade beans, we care for the planet.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team">
+        <h2>Meet Our Team</h2>
+        <div class="team-members">
+            <div class="member">
+                <img src="image/Free Barista preparing coffee Image _ Download at StockCake.jpg" alt="Head Barista">
+                <h3>William Harris</h3>
+                <p>Head Barista - Crafting signature brews with passion and precision.</p>
+            </div>
+            <div class="member">
+                <img src="image/pastry chef.jpg" alt="Pastry Chef">
+                <h3>Olivia Brooks</h3>
+                <p>Pastry Chef - Bringing sweetness to life with her artisanal creations.</p>
+            </div>
+            <div class="member">
+                <img src="image/Coffee makes me happy!.jpg" alt="Cafe Manager">
+                <h3>Matthew Scott</h3>
+                <p>Cafe Manager - Ensuring every guest leaves with a smile.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Cafe Bliss. All Rights Reserved.</p>
+    </footer>
+<script>
+  const hamburger = document.querySelector(".hamburger");
+  const navLinks = document.querySelector(".nav-links");
+
+  hamburger.addEventListener("click", () => {
+    hamburger.classList.toggle("active");
+    navLinks.classList.toggle("show");
+  });
+
+  // Close menu when a link is clicked
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+      hamburger.classList.remove("active");
+      navLinks.classList.remove("show");
+    });
+  });
+</script>
+
+</body>
+
+</html>

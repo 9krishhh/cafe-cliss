@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Cafe Bliss</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+<nav class="navbar">
+  <div class="logo">☕ Cafe Bliss</div>
+  
+  <ul class="nav-links">
+    <li><a href="index.html" >Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="menu.html"class="active">Menu</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="cart.html">&#128722</a></li>
+  </ul>
+
+  <!-- Hamburger Button -->
+  <div class="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero menu-hero">
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <h1>Our <span>Menu</span></h1>
+            <p>Delicious bites & refreshing sips – made with love.</p>
+        </div>
+    </section>
+
+    <!-- Food Menu -->
+    <section class="menu-page">
+        <h2>Food Specials</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="image/download.jpg" alt="Classic Burger">
+                <h3>Classic Burger</h3>
+                <p>Juicy beef patty with cheese, lettuce, and tomato.</p>
+                <button class="btn add-to-cart" data-name="Classic Burger" data-price="250">₹250</button>
+            </div>
+            <div class="menu-item">
+                <img src="image/Creamy Alfredo Pasta.jpg" alt="Creamy Alfredo Pasta">
+                <h3>Creamy Alfredo Pasta</h3>
+                <p>Rich and creamy pasta tossed in Alfredo sauce.</p>
+                <button class="btn add-to-cart" data-name="Creamy Alfredo Pasta" data-price="270">₹270</button>
+            </div>
+            <div class="menu-item">
+                <img src="image/Homemade Margherita Pizza Recipe.jpg" alt="Margherita Pizza">
+                <h3>Margherita Pizza</h3>
+                <p>Classic Italian pizza with fresh mozzarella & basil.</p>
+                <button class="btn add-to-cart" data-name="Margherita Pizza" data-price="300">₹300</button>
+            </div>
+            <div class="menu-item">
+                <img src="image/Chocolate Croissant.jpg" alt="Chocolate Croissant">
+                <h3>Chocolate Croissant</h3>
+                <p>Flaky pastry filled with rich chocolate.</p>
+                <button class="btn add-to-cart" data-name="Chocolate Croissant" data-price="280">₹280</button>
+            </div>
+            <div class="menu-item">
+                <img src="image/sandwich.jpg" alt="sandwich">
+                <h3>Spinach & Mashroom Sandwich</h3>
+                <p>Sautéed mushrooms and spinach with garlic butter.</p>
+                <button class="btn add-to-cart" data-name="Spinach & Mashroom Sandwich" data-price="210">₹210</button>
+            </div>
+            <div class="menu-item">
+                <img src="image/Easy Loaded Nachos Recipe – The Ultimate Mexican-Inspired Meal - RecipeSize.jpg"
+                    alt="nachos">
+                <h3>Mexican Salsa Nachos</h3>
+                <p>Crispy nachos served with tangy tomato salsa..</p>
+                <button class="btn add-to-cart" data-name="Mexican Salsa Nachos" data-price="230">₹230</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Drinks Menu -->
+    <section class="menu-page">
+        <h2>Beverages</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="image/cappuccino.jpg" alt="Cappuccino">
+                <h3>Cappuccino</h3>
+                <p>Freshly brewed espresso with steamed milk foam.</p>
+                <button class="btn add-to-cart" data-name="Cappuccino" data-price="260">₹260</button>
+            </div>
+            <div class="menu-item">
+                <img src="image/Spiced Vanilla Cold Brew Concentrate.jpg" alt="Cold Brew">
+                <h3>Cold Brew</h3>
+                <p>Slow-brewed coffee served chilled for smoothness.</p>
+                <button class="btn add-to-cart" data-name="Cold Brew" data-price="190">₹190</button>
+            </div>
+            <div class="menu-item">
+                <img src="image/Iced Vanilla Sweet Cream Latte [Starbucks Copycat].jpg" alt="Vanilla Latte">
+                <h3>Vanilla Latte</h3>
+                <p>Espresso blended with vanilla syrup and milk.</p>
+                <button class="btn add-to-cart" data-name="Vanilla Latte" data-price="180">₹180</button>
+            </div>
+            <div class="menu-item">
+                <img src="image/Ultimate Chocolate Overload Milkshake 🍫🥤.jpg" alt="Chocolate Milkshake">
+                <h3>Chocolate Milkshake</h3>
+                <p>Creamy, thick, and indulgent with chocolate goodness.</p>
+                <button class="btn add-to-cart" data-name="Chocolate Milkshake" data-price="250">₹250</button>
+            </div>
+            <div class="menu-item">
+                <img src="image/Watermelon🍉 Cooler.jpg" alt="Watermelon Cooler">
+                <h3>Watermelon Cooler</h3>
+                <p>Refreshing drink with chilled Watermelon and mint.</p>
+                <button class="btn add-to-cart" data-name="Watermelon Cooler" data-price="170">₹170</button>
+            </div>
+            <div class="menu-item">
+                <img src="image/Valentine's Day Strawberry Smoothie Idea.jpg" alt="stawberry smoothie">
+                <h3>Strawberry Smoothie</h3>
+                <p>Creamy blend of fresh stawberries with rich yogurt.</p>
+                <button class="btn add-to-cart" data-name="Strawberry Smoothie" data-price="260">₹260</button>
+            </div>
+        </div>
+    </section>
+    <script>
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', () => {
+                let name = button.getAttribute('data-name');
+                let price = parseInt(button.getAttribute('data-price'));
+                let item = cart.find(i => i.name === name);
+
+                if (item) {
+                    item.quantity++;
+                } else {
+                    cart.push({ name, price, quantity: 1 });
+                }
+
+                localStorage.setItem("cart", JSON.stringify(cart));
+                alert(name + " added to cart!");
+            });
+        });
+    </script>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Cafe Bliss. All Rights Reserved.</p>
+    </footer>
+<script>
+  const hamburger = document.querySelector(".hamburger");
+  const navLinks = document.querySelector(".nav-links");
+
+  hamburger.addEventListener("click", () => {
+    hamburger.classList.toggle("active");
+    navLinks.classList.toggle("show");
+  });
+
+  // Close menu when a link is clicked
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+      hamburger.classList.remove("active");
+      navLinks.classList.remove("show");
+    });
+  });
+</script>
+
+</body>
+
+</html>

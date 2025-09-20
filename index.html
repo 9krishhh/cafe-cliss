@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Bliss</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">☕ Cafe Bliss</div>
+
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="cart.html">&#128722</a></li>
+        </ul>
+
+        <!-- Hamburger Button -->
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <h1>Welcome to <span>Cafe Bliss</span></h1>
+            <p>Where every sip brings happiness.</p>
+            <a href="menu.html" class="btn">View Menu</a>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="intro">
+        <h2>Experience the Bliss</h2>
+        <p>Cafe Bliss is more than just a cafe - it's a warm and inviting space where every cup tells a story. Founded
+            with a passion for crafting the perfect brew, we blend premium coffee beans, artisanal techniques, and a
+            cozy ambiance to create moments of happiness for every guest.<br>
+            At Cafe Bliss, we believe in:<br>
+
+            ☕ Quality - sourcing only the finest beans and ingredients.<br>
+
+            🌱 Sustainability - promoting eco-friendly practices and supporting fair trade.<br>
+
+            🤝 Community - creating a hub where conversations flow and connections thrive.<br>
+
+            Step into Cafe Bliss and experience the harmony of taste, aroma, and comfort - where every sip feels like
+            pure bliss.
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Cafe Bliss. All Rights Reserved.</p>
+    </footer>
+    <script>
+        const hamburger = document.querySelector(".hamburger");
+        const navLinks = document.querySelector(".nav-links");
+
+        hamburger.addEventListener("click", () => {
+            hamburger.classList.toggle("active");
+            navLinks.classList.toggle("show");
+        });
+
+        // Close menu when a link is clicked
+        document.querySelectorAll(".nav-links a").forEach(link => {
+            link.addEventListener("click", () => {
+                hamburger.classList.remove("active");
+                navLinks.classList.remove("show");
+            });
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - Cafe Bliss</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+<nav class="navbar">
+  <div class="logo">☕ Cafe Bliss</div>
+  
+  <ul class="nav-links">
+    <li><a href="index.html" >Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="cart.html"class="active">&#128722</a></li>
+  </ul>
+
+  <!-- Hamburger Button -->
+  <div class="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+
+    <!-- Cart Section -->
+    <section class="cart-page">
+        <h2>Your Cart</h2>
+        <table id="cart-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Price (₹)</th>
+                    <th>Quantity</th>
+                    <th>Total (₹)</th>
+                </tr>
+            </thead>
+            <tbody id="cart-body"></tbody>
+        </table>
+        <h3 id="cart-total">Total: ₹0</h3>
+        <button id="payButton" class="btn">Proceed to Pay</button>
+    </section>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// Render Cart Table
+function renderCart() {
+  let cartBody = document.getElementById('cart-body');
+  cartBody.innerHTML = '';
+  let total = 0;
+
+  cart.forEach((item, index) => {
+    let itemTotal = item.price * item.quantity;
+    total += itemTotal;
+
+    let row = document.createElement('tr');
+    row.innerHTML = `
+      <td>${item.name}</td>
+      <td>₹${item.price}</td>
+      <td>
+        <button class="qty-btn" data-index="${index}" data-action="decrease">-</button>
+        <span class="qty">${item.quantity}</span>
+        <button class="qty-btn" data-index="${index}" data-action="increase">+</button>
+      </td>
+      <td>₹${itemTotal}</td>
+    `;
+
+    cartBody.appendChild(row);
+  });
+
+  document.getElementById('cart-total').innerText = "Total: ₹" + total;
+
+  // Attach Quantity Events
+  document.querySelectorAll('.qty-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      let idx = btn.getAttribute('data-index');
+      let action = btn.getAttribute('data-action');
+
+      if(action === "increase") {
+        cart[idx].quantity++;
+      } else if(action === "decrease") {
+        cart[idx].quantity--;
+        if(cart[idx].quantity <= 0) {
+          cart.splice(idx, 1);
+        }
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    });
+  });
+
+  return total;
+}
+
+renderCart();
+
+// Razorpay Payment
+document.getElementById('payButton').onclick = function(e){
+  let total = renderCart();
+  if(total === 0) {
+    alert("Cart is empty!");
+    return;
+  }
+
+  var options = {
+    "key": "rzp_test_R6mMvDS3Zzp1nD", 
+    "amount": total * 100,
+    "currency": "INR",
+    "name": "Cafe Bliss",
+    "description": "Order Payment",
+    "handler": function (response){
+        alert("Payment Successful!\nPayment ID: " + response.razorpay_payment_id);
+        localStorage.removeItem("cart");
+        cart = [];
+        renderCart();
+    },
+    "theme": {
+        "color": "#e67e22"
+    }
+  };
+  var rzp1 = new Razorpay(options);
+  rzp1.open();
+  e.preventDefault();
+}
+</script>
+<script>
+  const hamburger = document.querySelector(".hamburger");
+  const navLinks = document.querySelector(".nav-links");
+
+  hamburger.addEventListener("click", () => {
+    hamburger.classList.toggle("active");
+    navLinks.classList.toggle("show");
+  });
+
+  // Close menu when a link is clicked
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+      hamburger.classList.remove("active");
+      navLinks.classList.remove("show");
+    });
+  });
+</script>
+
+
+</body>
+
+</html>
